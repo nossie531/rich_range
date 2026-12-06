@@ -1,7 +1,6 @@
 use crate::for_test::aliases::*;
 use crate::for_test::consts::*;
 use rich_range::prelude::*;
-use std::f32;
 use std::ops::Range;
 
 pub fn range() -> Range<usize> {
