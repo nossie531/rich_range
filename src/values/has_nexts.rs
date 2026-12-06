@@ -4,14 +4,14 @@ use crate::*;
 
 /// A trait enabling getting previous and next values.
 pub trait HasNexts: PartialOrd + Sized {
-    /// Returns next value.
+    /// Returns the next value.
     ///
-    /// If next value does not exists, returns [`None`].
+    /// If the next value does not exist, returns [`None`].
     fn next(&self) -> Option<Self>;
 
-    /// Returns previous value.
+    /// Returns the previous value.
     ///
-    /// If previous value does not exists, returns [`None`].
+    /// If the previous value does not exist, returns [`None`].
     fn prev(&self) -> Option<Self>;
 }
 

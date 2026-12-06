@@ -7,8 +7,8 @@ use core::ops::Bound;
 /// Mix edge mode.
 ///
 /// This enum is used at min / max operation of two edges. At these operation,
-/// The position of the result can be defined by single rule. But about bound
-/// variant Included / Excluded is depends on this mode.
+/// the position of the result can be defined by single rule. But about bound
+/// variant Included / Excluded depends on this mode.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub(crate) enum MixMode {
     /// For normal case.
@@ -19,7 +19,7 @@ pub(crate) enum MixMode {
     /// For range difference.
     ///
     /// If second edge position is selected, result is fliped its
-    /// Included or Excluded. Otherwise first edge bound is selected.
+    /// Included or Excluded. Otherwise, first edge bound is selected.
     Diff,
 
     /// For range union.

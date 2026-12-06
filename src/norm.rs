@@ -5,7 +5,7 @@
 //! At start and end [`Bound<&T>`]
 //! (where `T` requires [`HasLimits`] and [`HasNexts`]).
 //!
-//! Each bounds are converted with following methods.
+//! Each bound is converted with following methods.
 //!
 //! |                     | Normalize          | Unnormalize        |
 //! | --                  | --                 | --                 |

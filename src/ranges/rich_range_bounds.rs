@@ -28,7 +28,7 @@ use rustdoc_copy::prelude::*;
 /// [`includes`] method with some range and cursor empty returns `true`,
 /// if the first range includes the cursor position.
 ///
-/// Broken empties' informations (variants and positions) are not used
+/// Broken empties' information (variants and positions) are not used
 /// aggressively in this crate. For example, [`includes`] method with
 /// some range and broken empty returns always `false`, even if both
 /// ends of the broken empty are included in the first range.
@@ -846,7 +846,7 @@ where
     /// # Notes
     ///
     /// - If range is [broken empty][eh], returns one full range.
-    /// - If range is [cursor empty][eh], result depends `mode` value.
+    /// - If range is [cursor empty][eh], result depends on `mode` value.
     ///
     /// [eh]: doc_share::Self#empty-handling
     ///
@@ -1286,7 +1286,7 @@ where
         <Self as RangeSrc<_>>::new((s, e)).unwrap()
     }
 
-    /// Try to returns a new instance with mapped position of bounds.
+    /// Try to return a new instance with mapped position of bounds.
     ///
     /// # Panics
     ///
@@ -2208,7 +2208,7 @@ where
     /// - If two ranges have no intersection, returns [`None`].
     /// - If two ranges are both [cursor empties][eh] and same position,
     ///   returns the cursor empty. Here, if one is forward cursor empty
-    ///   and one is backward cursor empty, The former takes precedence.
+    ///   and one is backward cursor empty, The former has priority.
     ///
     /// [eh]: doc_share::Self#empty-handling
     ///
@@ -2271,7 +2271,7 @@ where
     /// - If two ranges can not merge, returns outputs with ascending order.
     /// - If Two ranges can merge, returns the merged range
     ///   Here, one range is [forward cursor empty][eh] and the other is
-    ///   [backward cursor empty][eh], the former takes precedence.
+    ///   [backward cursor empty][eh], the former has priority.
     ///
     /// [eh]: doc_share::Self#empty-handling
     ///

@@ -1774,7 +1774,7 @@ where
     /// Returns an ordering between `self` and `other`.
     ///
     /// If all points in the range are either greater than or less than
-    /// all point in the other range, returns some order. Otherwise
+    /// all point in the other range, returns some order. Otherwise,
     /// returns [`None`]. Also, if `self` or `other` has unordered
     /// position like NaN, returns [`None`].
     ///

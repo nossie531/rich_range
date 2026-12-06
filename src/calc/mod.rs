@@ -2,10 +2,10 @@
 
 pub(crate) use compute::*;
 pub(crate) use error::*;
-pub(crate) use judgement::*;
+pub(crate) use judgment::*;
 pub(crate) use mix_mode::*;
 
 mod compute;
 mod error;
-mod judgement;
+mod judgment;
 mod mix_mode;

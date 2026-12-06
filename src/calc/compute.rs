@@ -46,7 +46,7 @@ where
         };
     }
 
-    // Flip non empty range.
+    // Flip none empty range.
     let (s, e) = (bound(range.start_bound()), bound(range.end_bound()));
     let xs = s.toggle_included().cloned();
     let xe = e.toggle_included().cloned();

@@ -1,4 +1,4 @@
-//! Range judgement logics.
+//! Range judgment logics.
 
 use crate::parts::*;
 use crate::shorthands::*;

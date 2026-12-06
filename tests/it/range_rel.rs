@@ -16,7 +16,7 @@ fn is_xxx() {
     let roi = RangeRel::Overlaps(false);
     let rdn = RangeRel::During(true);
     let rdi = RangeRel::During(false);
-    // Vs methods for each variants (`true` pattern).
+    // Vs methods for each variant (`true` pattern).
     assert!(rud.is_undefined());
     assert!(req.is_equal());
     assert!(rbn.is_bef_reg());
@@ -31,7 +31,7 @@ fn is_xxx() {
     assert!(roi.is_ovl_inv());
     assert!(rdn.is_dur_reg());
     assert!(rdi.is_dur_inv());
-    // Vs methods for each variants (`false` pattern).
+    // Vs methods for each variant (`false` pattern).
     assert!(!req.is_undefined());
     assert!(!rud.is_equal());
     assert!(!rud.is_bef_reg());
