@@ -51,11 +51,6 @@ where
     }
 
     #[inline]
-    fn nth(&mut self, n: usize) -> Option<T> {
-        self.progress(n, true)
-    }
-
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         if self.overflowed {
             (0, Some(0))
@@ -81,13 +76,18 @@ where
     }
 
     #[inline]
-    fn min(mut self) -> Option<T> {
-        self.next()
+    fn nth(&mut self, n: usize) -> Option<T> {
+        self.progress(n, true)
     }
 
     #[inline]
     fn max(mut self) -> Option<T> {
         self.next_back()
+    }
+
+    #[inline]
+    fn min(mut self) -> Option<T> {
+        self.next()
     }
 
     #[inline]
