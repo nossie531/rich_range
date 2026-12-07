@@ -1842,14 +1842,6 @@ impl<T> RangeBounds<T> for RangeUniv<&T> {
     }
 }
 
-impl<T> RichRangeBounds<T> for RangeUniv<T> {
-    // nop.
-}
-
-impl<T> RichRangeBounds<T> for RangeUniv<&T> {
-    // nop.
-}
-
 impl<T> IntoIterator for RangeUniv<T>
 where
     T: Step,

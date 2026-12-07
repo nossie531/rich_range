@@ -2360,3 +2360,11 @@ where
         calc::diff_adv(self, other, mode)
     }
 }
+
+impl<R, T> RichRangeBounds<T> for R
+where
+    R: ?Sized + RangeBounds<T>,
+    T: ?Sized,
+{
+    // nop.
+}

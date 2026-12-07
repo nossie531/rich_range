@@ -9,62 +9,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Polish documentation
+- Polish documentation.
+- Expand blanket of `RichRangeBounds`.
 
 ## [0.5.0] - 2026-08-30
 
 ### Changed
 
-- Improve performance
+- Improve performance.
 
 ### Fixed
 
-- Range intersection rule ([#3][issue3])
+- Range intersection rule ([#3][issue3]).
 
 ## [0.4.0] - 2026-08-27
 
 ### Changed
 
-- Rules for unordered values ([#2][issue2])
+- Rules for unordered values ([#2][issue2]).
 
 ## [0.3.1] - 2026-08-21
 
 ### Changed
 
-- Improve performance
-- `inline` attribute on some items
+- Improve performance.
+- `inline` attribute on some items.
 
 ## [0.3.0] - 2026-06-19
 
 ### Changed
 
-- Polish documentation
-- Bring in "default broken empty" idea ([#1][issue1])
+- Polish documentation.
+- Bring in "default broken empty" idea ([#1][issue1]).
 
 ## [0.2.1] - 2026-06-02
 
-- Polish documentation
+- Polish documentation.
 
 ## [0.2.0] - 2026-06-02
 
 ### Added
 
-- `Pair` type alias
-- `checked_shift` methods on some items
-- `cut_adv` methods on some items
-- `shift` methods on some items
+- `Pair` type alias.
+- `checked_shift` methods on some items.
+- `cut_adv` methods on some items.
+- `shift` methods on some items.
 
 ### Changed
 
-- Polish documentation
-- `CutMode` variants
-- `CutMode::for_start` public level
-- `CutMode::for_end` public level
-- `cut` methods on some items
-- `diff` methods on some items
-- `diff_adv` methods on some items
-- `inline` attribute on some items
-- `must_use` attribute on some items
+- Polish documentation.
+- `CutMode` variants.
+- `CutMode::for_start` public level.
+- `CutMode::for_end` public level.
+- `cut` methods on some items.
+- `diff` methods on some items.
+- `diff_adv` methods on some items.
+- `inline` attribute on some items.
+- `must_use` attribute on some items.
 
 ## [0.1.0] - 2026-04-18
 

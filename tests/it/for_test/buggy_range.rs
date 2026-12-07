@@ -1,5 +1,4 @@
 use rich_range::conv::*;
-use rich_range::*;
 use std::ops::{Bound, RangeBounds};
 
 pub struct BuggyRange<T>(Bound<T>, Bound<T>);
@@ -18,10 +17,6 @@ impl<T> RangeBounds<T> for BuggyRange<T> {
     fn end_bound(&self) -> std::ops::Bound<&T> {
         self.1.as_ref()
     }
-}
-
-impl<T> RichRangeBounds<T> for BuggyRange<T> {
-    // nop.
 }
 
 impl<T> RangeSrc<T> for BuggyRange<T> {

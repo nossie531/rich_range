@@ -1728,14 +1728,6 @@ where
     }
 }
 
-impl<R, T> RichRangeBounds<T> for RangeView<'_, R, T>
-where
-    T: ?Sized,
-    R: ?Sized + RangeBounds<T>,
-{
-    // nop.
-}
-
 impl<R, T> IntoIterator for RangeView<'_, R, T>
 where
     R: ?Sized + RangeBounds<T>,

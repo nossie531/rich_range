@@ -1726,13 +1726,6 @@ where
     }
 }
 
-impl<R, T> RichRangeBounds<T> for RangeWrapper<R, T>
-where
-    R: RangeBounds<T>,
-{
-    // nop.
-}
-
 impl<R, T> IntoIterator for RangeWrapper<R, T>
 where
     R: RangeBounds<T>,
