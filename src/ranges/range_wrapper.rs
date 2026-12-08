@@ -12,6 +12,7 @@ use core::ops::{Add, Sub};
 use core::ops::{BitAnd, BitOr, BitXor, Shl, Shr};
 use core::ops::{BitAndAssign, BitOrAssign, BitXorAssign, ShlAssign, ShrAssign};
 use core::ops::{Bound, Range, RangeBounds};
+use rustdoc_copy::prelude::*;
 
 /// Range wrapper for type keeping calculation.
 ///

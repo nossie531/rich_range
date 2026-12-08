@@ -2,15 +2,19 @@
 //!
 //! _The author of this crate is not good at English._  
 //! _Forgive me if the document is hard to read._
-
+//!
+//! <!-- `README.md` parts begin -->
 #![cfg_attr(feature = "doc_on", doc = doc::sub::examples::all!())]
 #![cfg_attr(feature = "doc_on", doc = doc::sub::core_items::all!())]
 #![cfg_attr(feature = "doc_on", doc = doc::sub::range_operations::all!())]
+//! <!-- `README.md` parts end -->
+
 #![cfg_attr(not(test), no_std)]
 #![warn(missing_docs)]
 #![warn(clippy::missing_docs_in_private_items)]
 
-doc_file!(doc, "README.md#");
+// Imports documents.
+rustdoc_copy::doc_file!(doc, "README.md#");
 
 pub mod conv;
 pub mod norm;
@@ -27,7 +31,6 @@ mod calc;
 mod inst;
 mod msg;
 mod ranges;
-use rustdoc_copy::prelude::*;
 
 #[cfg(doc)]
 use core::ops::*;

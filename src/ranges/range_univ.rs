@@ -12,6 +12,7 @@ use core::ops::{BitAnd, BitOr, BitXor, Shl, Shr};
 use core::ops::{BitAndAssign, BitOrAssign, BitXorAssign, ShlAssign, ShrAssign};
 use core::ops::{Bound, Index, IndexMut, RangeBounds};
 use core::ops::{Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive};
+use rustdoc_copy::prelude::*;
 
 /// Range with universal bounds.
 ///
