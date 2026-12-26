@@ -1982,7 +1982,7 @@ macro_rules! impl_bitand {
                 ///
                 /// # Notes
                 ///
-                /// If two range has no intersection, returns [default broken empty].
+                /// If two range has no intersection, returns [default broken empty][dbe].
                 ///
                 /// [dbe]: crate::RichRangeBounds#default-broken-empty
                 ///
@@ -2324,10 +2324,10 @@ impl_bitxor!(() (), main:doc = "");
 impl_bitxor!(() (&), sub:doc = "");
 impl_bitxor!((&) (), sub:doc = "");
 impl_bitxor!((&) (&), sub:doc = "");
-impl_shl_assign!((), main:doc = "");
-impl_shl_assign!((&), sub:doc = "");
-impl_shr_assign!((), main:doc = "");
-impl_shr_assign!((&), sub:doc = "");
+impl_shl_assign!((&), main:doc = "");
+impl_shl_assign!((), sub:doc = "");
+impl_shr_assign!((&), main:doc = "");
+impl_shr_assign!((), sub:doc = "");
 impl_bitand_assign!((), main:doc = "");
 impl_bitand_assign!((&), sub:doc = "");
 impl_bitor_assign!((), main:doc = "");
