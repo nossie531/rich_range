@@ -1561,7 +1561,7 @@ where
     /// assert_eq!(r1, Some(ru::new(20..30)));
     /// assert_eq!(r2, None);
     /// assert_eq!(r3, None);
-    /// assert_eq!(r3, Some(ru::new(60..70)));
+    /// assert_eq!(r4, Some(ru::new(60..70)));
     /// ```
     pub fn interval(&self, other: &Self) -> Option<RangeUniv<T>>
     where
