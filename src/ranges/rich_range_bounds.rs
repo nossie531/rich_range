@@ -40,7 +40,6 @@ use rustdoc_copy::prelude::*;
 /// boundary variants, they are ignored.
 ///
 /// [`includes`]: RichRangeBounds::includes
-#[doc_on_only]
 #[doc_share(doc_rrb)]
 pub trait RichRangeBounds<T>: RangeBounds<T>
 where
@@ -63,7 +62,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_empty(&self) -> bool
     where
         T: PartialOrd,
@@ -94,7 +92,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_broken(&self) -> bool
     where
         T: PartialOrd,
@@ -119,7 +116,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_cursor(&self) -> bool
     where
         T: PartialEq,
@@ -145,7 +141,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_cursor_fwd(&self) -> bool
     where
         T: PartialEq,
@@ -171,7 +166,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_cursor_bwd(&self) -> bool
     where
         T: PartialEq,
@@ -194,7 +188,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_point(&self) -> bool
     where
         T: PartialEq,
@@ -216,7 +209,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_wide(&self) -> bool
     where
         T: PartialOrd,
@@ -238,7 +230,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn is_full(&self) -> bool
     where
         T: PartialOrd,
@@ -262,7 +253,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn start_edge(&self) -> Edge<&T> {
         Edge::new(Side::S, self.start_bound())
     }
@@ -283,7 +273,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn end_edge(&self) -> Edge<&T> {
         Edge::new(Side::E, self.end_bound())
     }
@@ -311,7 +300,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn head(&self) -> T
     where
         T: Clone + HasLimits + HasNexts,
@@ -342,7 +330,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn tail(&self) -> T
     where
         T: Clone + HasLimits + HasNexts,
@@ -373,7 +360,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn prev(&self) -> T
     where
         T: Clone + HasLimits + HasNexts,
@@ -403,7 +389,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn next(&self) -> T
     where
         T: Clone + HasLimits + HasNexts,
@@ -429,7 +414,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn cursor(&self) -> Option<&T>
     where
         T: PartialEq,
@@ -461,7 +445,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn point(&self) -> Option<&T>
     where
         T: PartialEq,
@@ -499,7 +482,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn len(&self) -> Option<usize>
     where
         T: Step,
@@ -539,7 +521,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn size(&self) -> Option<T>
     where
         T: Step,
@@ -584,7 +565,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn width(&self) -> Option<T>
     where
         T: Sized + PartialOrd,
@@ -613,7 +593,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn bounds(&self) -> Pair<Bound<&T>> {
         (self.start_bound(), self.end_bound())
     }
@@ -635,7 +614,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn edges(&self) -> Pair<Edge<&T>> {
         (self.start_edge(), self.end_edge())
     }
@@ -662,7 +640,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn as_ref(&self) -> Self::Range<&T>
     where
         T: Sized,
@@ -687,7 +664,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn cast<U>(self) -> Self::Range<U>
     where
         T: Sized,
@@ -714,7 +690,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn try_cast<U>(self) -> Option<Self::Range<U>>
     where
         T: Sized,
@@ -744,7 +719,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn to_range(&self) -> Range<T>
     where
         T: Clone,
@@ -772,7 +746,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn into_option(self) -> Option<Self>
     where
         Self: Sized,
@@ -794,7 +767,6 @@ where
     /// assert!(result.eq([3, 4, 5].into_iter()));
     /// ```
     #[inline]
-    #[doc_on_only]
     fn iter(&self) -> IterRichRange<T>
     where
         T: Step,
@@ -833,7 +805,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn flip(&self) -> Pair<Option<RangeUniv<T>>>
     where
         T: Clone + PartialOrd,
@@ -871,7 +842,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn flip_adv(&self, mode: CursorMode) -> Pair<Option<RangeUniv<T>>>
     where
         T: Clone + PartialOrd,
@@ -902,7 +872,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn shift(&self, value: impl Borrow<T>, positive: bool) -> Self::Range<T>
     where
         T: Sized,
@@ -936,7 +905,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn shl(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Sized,
@@ -969,7 +937,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn shr(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Sized,
@@ -1002,7 +969,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn add_start(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1035,7 +1001,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn add_end(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1068,7 +1033,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn sub_start(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1101,7 +1065,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn sub_end(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1136,7 +1099,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn calc_start(&self, width: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1171,7 +1133,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn calc_end(&self, width: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone,
@@ -1206,7 +1167,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn align_start(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone + PartialOrd,
@@ -1242,7 +1202,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn align_end(&self, value: impl Borrow<T>) -> Self::Range<T>
     where
         T: Clone + PartialOrd,
@@ -1273,7 +1232,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn map<F, U>(self, mut f: F) -> Self::Range<U>
     where
         T: Sized,
@@ -1308,7 +1266,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn try_map<F, U>(self, mut f: F) -> Option<Self::Range<U>>
     where
         T: Sized,
@@ -1343,7 +1300,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_shift(&self, value: impl Borrow<T>, positive: bool) -> Option<Self::Range<T>>
     where
         T: Sized,
@@ -1376,7 +1332,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_shl(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Sized,
@@ -1408,7 +1363,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_shr(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Sized,
@@ -1440,7 +1394,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_add_start(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1472,7 +1425,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_add_end(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1504,7 +1456,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_sub_start(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1536,7 +1487,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_sub_end(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1571,7 +1521,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_calc_start(&self, width: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1606,7 +1555,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_calc_end(&self, width: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone,
@@ -1642,7 +1590,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_align_start(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone + PartialOrd,
@@ -1683,7 +1630,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn checked_align_end(&self, value: impl Borrow<T>) -> Option<Self::Range<T>>
     where
         T: Clone + PartialOrd,
@@ -1717,7 +1663,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn equiv<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1750,7 +1695,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn intersects<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1786,7 +1730,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn includes<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1821,7 +1764,6 @@ where
     /// ```    
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn included<R>(&self, other: &R) -> bool
     where
         R: ?Sized + RangeBounds<T>,
@@ -1860,7 +1802,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn adjoins<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1897,7 +1838,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn adjoins_prev<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1934,7 +1874,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn adjoins_next<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -1973,7 +1912,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn touches<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -2010,7 +1948,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn touches_prev<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -2047,7 +1984,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn touches_next<R2>(&self, other: &R2) -> bool
     where
         R2: ?Sized + RangeBounds<T>,
@@ -2072,7 +2008,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn rel<R2>(&self, other: &R2, ps: PosStyle) -> RangeRel
     where
         R2: ?Sized + RangeBounds<T>,
@@ -2106,7 +2041,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn cut(&self, pos: &T) -> Pair<Option<RangeUniv<T>>>
     where
         T: Clone + PartialOrd,
@@ -2135,7 +2069,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn cut_adv(&self, pos: &T, mode: CutMode) -> Pair<Option<RangeUniv<T>>>
     where
         T: Clone + PartialOrd,
@@ -2163,7 +2096,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn interval(&self, other: &Self) -> Option<RangeUniv<T>>
     where
         T: Clone + PartialOrd,
@@ -2192,7 +2124,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn interval_adv(&self, other: &Self, mode: CursorMode) -> Option<RangeUniv<T>>
     where
         T: Clone + PartialOrd,
@@ -2223,7 +2154,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn prod(&self, other: &Self) -> Option<Self::Range<T>>
     where
         Self: RangeSrc<T>,
@@ -2253,7 +2183,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn enwrap(&self, other: &Self) -> Option<Self::Range<T>>
     where
         Self: RangeSrc<T>,
@@ -2288,7 +2217,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn union(&self, other: &Self) -> (Self::Range<T>, Option<Self::Range<T>>)
     where
         Self: RangeSrc<T>,
@@ -2321,7 +2249,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn diff<R>(&self, other: &R) -> Pair<Option<RangeUniv<T>>>
     where
         R: ?Sized + RangeBounds<T>,
@@ -2351,7 +2278,6 @@ where
     /// ```
     #[inline]
     #[must_use]
-    #[doc_on_only]
     fn diff_adv<R>(&self, other: &R, mode: CursorMode) -> Pair<Option<RangeUniv<T>>>
     where
         R: ?Sized + RangeBounds<T>,
