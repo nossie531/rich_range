@@ -212,6 +212,26 @@ fn to_range() {
 }
 
 #[test]
+fn repair_start() {
+    let target1 = rv::new(&(30..60));
+    let target2 = rv::new(&(60..30));
+    let result1 = target1.repair_end();
+    let result2 = target2.repair_end();
+    assert_eq!(result1, ru::new(30..60));
+    assert_eq!(result2, ru::new(60..60));
+}
+
+#[test]
+fn repair_end() {
+    let target1 = rv::new(&(30..60));
+    let target2 = rv::new(&(60..30));
+    let result1 = target1.into_option();
+    let result2 = target2.into_option();
+    assert_eq!(result1, Some(target1));
+    assert_eq!(result2, None);
+}
+
+#[test]
 fn into_option() {
     let target1 = rv::new(&(30..60));
     let target2 = rv::new(&(60..30));

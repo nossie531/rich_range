@@ -89,6 +89,8 @@ Following is a rough list of range operations.
   [`cast`][RichRangeBounds::cast],
   [`try_cast`][RichRangeBounds::try_cast],
   [`to_range`][RichRangeBounds::to_range],
+  [`repair_start`][RichRangeBounds::repair_start],
+  [`repair_end`][RichRangeBounds::repair_end],
   [`into_option`][RichRangeBounds::into_option],
   [`flip`][RichRangeBounds::flip],
   [`flip_adv`][RichRangeBounds::flip_adv]
@@ -320,6 +322,8 @@ See [CHANGELOG](CHANGELOG.md).
 [RichRangeBounds::cast]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.cast
 [RichRangeBounds::try_cast]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.try_cast
 [RichRangeBounds::to_range]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.to_range
+[RichRangeBounds::repair_start]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.repair_start
+[RichRangeBounds::repair_end]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.repair_end
 [RichRangeBounds::into_option]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.into_option
 [RichRangeBounds::flip]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.flip
 [RichRangeBounds::flip_adv]: https://docs.rs/rich_range/0.6.0/rich_range/trait.RichRangeBounds.html#method.flip_adv

@@ -217,6 +217,26 @@ fn to_range() {
 }
 
 #[test]
+fn repair_start() {
+    let target1 = rw::new(30..60);
+    let target2 = rw::new(60..30);
+    let result1 = target1.repair_start();
+    let result2 = target2.repair_start();
+    assert_eq!(result1, ru::new(30..60));
+    assert_eq!(result2, ru::new(30..30));
+}
+
+#[test]
+fn repair_end() {
+    let target1 = rw::new(30..60);
+    let target2 = rw::new(60..30);
+    let result1 = target1.repair_end();
+    let result2 = target2.repair_end();
+    assert_eq!(result1, ru::new(30..60));
+    assert_eq!(result2, ru::new(60..60));
+}
+
+#[test]
 fn iter() {
     let target = rw::new(3..6);
     let result = target.iter();

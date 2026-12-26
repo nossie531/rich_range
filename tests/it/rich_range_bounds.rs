@@ -480,6 +480,36 @@ fn to_range() {
 }
 
 #[test]
+fn repair_start() {
+    let datas = [
+        (r!(=30, ?60), r!(=30, ?60)),
+        (r!(=60, ?30), r!(=30, ?30)),
+        (r!(?60, =30), r!(?30, =30)),
+        (r!(?30, ?30), r!(=30, ?30)),
+    ];
+
+    for (target, tobe) in datas {
+        let asis = target.repair_start();
+        assert_eq!(asis, tobe);
+    }
+}
+
+#[test]
+fn repair_end() {
+    let datas = [
+        (r!(=30, ?60), r!(=30, ?60)),
+        (r!(=60, ?30), r!(=60, ?60)),
+        (r!(?60, =30), r!(?60, =60)),
+        (r!(?30, ?30), r!(?30, =30)),
+    ];
+
+    for (target, tobe) in datas {
+        let asis = target.repair_end();
+        assert_eq!(asis, tobe);
+    }
+}
+
+#[test]
 fn iter() {
     when_normal();
     when_inclusive_limits();

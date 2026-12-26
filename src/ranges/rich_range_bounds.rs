@@ -729,6 +729,86 @@ where
         s..e
     }
 
+    /// Returns unbroken range by adjusting start bound.
+    /// 
+    /// If this range is not [broken empty][eh] returns cloned self,
+    /// otherwise returns cursor empty by adjusting start bound.
+    /// 
+    /// [eh]: RichRangeBounds#empty-handling
+    /// 
+    /// # Examples
+    /// 
+    /// ```
+    /// use rich_range::prelude::*;
+    /// use rich_range::*;
+    /// 
+    /// let target1 = ru::new(30..60);
+    /// let target2 = ru::new(60..30);
+    /// let result1 = RichRangeBounds::repair_start(&target1);
+    /// let result2 = RichRangeBounds::repair_start(&target2);
+    /// assert_eq!(result1, ru::new(30..60));
+    /// assert_eq!(result2, ru::new(30..30));
+    /// ```
+    #[inline]
+    #[must_use]
+    #[doc_on_only]
+    fn repair_start(&self) -> RangeUniv<T>
+    where
+        Self: Sized,
+        T: Clone + PartialOrd,
+    {
+        if !self.is_broken() {
+            let s = self.start_bound().cloned();
+            let e = self.end_bound().cloned();
+            return RangeUniv::new(s, e);
+        }
+
+        match self.end_bound() {
+            Ub => unreachable!(),
+            x => RangeUniv::new(bound(x.cloned()).toggle_included(), x.cloned())
+        }
+    }
+
+    /// Returns unbroken range by adjusting end bound.
+    /// 
+    /// If this range is not [broken empty][eh] returns cloned self,
+    /// otherwise returns cursor empty by adjusting end bound.
+    /// 
+    /// [eh]: RichRangeBounds#empty-handling
+    /// 
+    /// # Examples
+    /// 
+    /// ```
+    /// use rich_range::prelude::*;
+    /// use rich_range::*;
+    /// 
+    /// let target1 = ru::new(30..60);
+    /// let target2 = ru::new(60..30);
+    /// let result1 = RichRangeBounds::repair_end(&target1);
+    /// let result2 = RichRangeBounds::repair_end(&target2);
+    /// assert_eq!(result1, ru::new(30..60));
+    /// assert_eq!(result2, ru::new(60..60));
+    /// ```
+    #[inline]
+    #[must_use]
+    #[doc_on_only]
+    fn repair_end(&self) -> RangeUniv<T>
+    where
+        Self: Sized,
+        T: Clone + PartialOrd,
+    {
+        if !self.is_broken() {
+            let s = self.start_bound().cloned();
+            let e = self.end_bound().cloned();
+            return RangeUniv::new(s, e);
+        }
+
+        match self.start_bound() {
+            Ub => panic!(),
+            x => RangeUniv::new(x.cloned(), bound(x.cloned()).toggle_included())
+        }
+    }
+
     /// Converts empty to [`None`].
     ///
     /// # Examples

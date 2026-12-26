@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `repair_start` methods on some items.
+- `repair_end` methods on some items.
+
 ### Changed
 
 - Update dependencies.

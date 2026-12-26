@@ -694,6 +694,50 @@ impl<T> RangeUniv<T> {
     #[inline]
     #[must_use]
     #[doc_on_only]
+    #[doc = doc_rrb::side::repair_start::top!()]
+    #[doc = doc_rrb::side::repair_start::sub::examples::head!()]
+    /// ```
+    /// use rich_range::prelude::*;
+    ///
+    /// let target1 = ru::new(30..60);
+    /// let target2 = ru::new(60..30);
+    /// let result1 = target1.repair_start();
+    /// let result2 = target2.repair_start();
+    /// assert_eq!(result1, ru::new(30..60));
+    /// assert_eq!(result2, ru::new(30..30));
+    /// ```
+    pub fn repair_start(&self) -> RangeUniv<T>
+    where
+        T: Clone + PartialOrd,
+    {
+        RichRangeBounds::repair_start(self)
+    }
+
+    #[inline]
+    #[must_use]
+    #[doc_on_only]
+    #[doc = doc_rrb::side::repair_end::top!()]
+    #[doc = doc_rrb::side::repair_end::sub::examples::head!()]
+    /// ```
+    /// use rich_range::prelude::*;
+    ///
+    /// let target1 = ru::new(30..60);
+    /// let target2 = ru::new(60..30);
+    /// let result1 = target1.repair_end();
+    /// let result2 = target2.repair_end();
+    /// assert_eq!(result1, ru::new(30..60));
+    /// assert_eq!(result2, ru::new(60..60));
+    /// ```
+    pub fn repair_end(&self) -> RangeUniv<T>
+    where
+        T: Clone + PartialOrd,
+    {
+        RichRangeBounds::repair_end(self)
+    }
+
+    #[inline]
+    #[must_use]
+    #[doc_on_only]
     #[doc = doc_rrb::side::into_option::top!()]
     #[doc = doc_rrb::side::into_option::sub::examples::head!()]
     /// ```
