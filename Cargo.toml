@@ -13,7 +13,11 @@ categories = ["no-std"]
 features = ["doc_on"]
 
 [dependencies]
-rustdoc_copy = { version = "0.2", default-features = false }
+rustdoc_copy = {
+    version = "0.3",
+    default-features = false,
+    features = ["from_md", "from_rs"]
+}
 
 [dev-dependencies]
 test_panic = "0.9"

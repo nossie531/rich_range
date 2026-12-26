@@ -221,7 +221,6 @@ See [CHANGELOG](CHANGELOG.md).
 
 <!-- links -->
 
-[!copy_guard]: https://docs.rs/rich_range/0.6.0/
 [shorthands::ru::new]: https://docs.rs/rich_range/0.6.0/rich_range/shorthands/ru/fn.new.html
 [shorthands::rv::new]: https://docs.rs/rich_range/0.6.0/rich_range/shorthands/rv/fn.new.html
 [shorthands::rw::new]: https://docs.rs/rich_range/0.6.0/rich_range/shorthands/rw/fn.new.html

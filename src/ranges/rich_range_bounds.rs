@@ -39,7 +39,7 @@ use rustdoc_copy::prelude::*;
 /// bound and excluded maximum at end bound. However, if unable to comply
 /// boundary variants, they are ignored.
 ///
-/// [`includes`]: doc_share::Self::includes
+/// [`includes`]: RichRangeBounds::includes
 #[doc_on_only]
 #[doc_share(doc_rrb)]
 pub trait RichRangeBounds<T>: RangeBounds<T>
@@ -79,7 +79,7 @@ where
 
     /// Returns `true` if this range is [broken empty][eh].
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -104,7 +104,7 @@ where
 
     /// Returns `true` if this range is [cursor empty][eh].
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -129,7 +129,7 @@ where
 
     /// Returns `true` if this range is [forward cursor empty][eh].
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -155,7 +155,7 @@ where
 
     /// Returns `true` if this range is [backward cursor empty][eh].
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -415,7 +415,7 @@ where
     ///
     /// If this range is not cursor empty, returns [`None`].
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -848,7 +848,7 @@ where
     /// - If range is [broken empty][eh], returns one full range.
     /// - If range is [cursor empty][eh], result depends on `mode` value.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -1736,7 +1736,7 @@ where
     /// - If two ranges are both [cursor empties][eh] and same position,
     ///   returns `true`.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -1770,7 +1770,7 @@ where
     /// - If two ranges are both [cursor empties][eh] and same position,
     ///   returns `true`.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -1806,7 +1806,7 @@ where
     /// - If two ranges are both [cursor empties][eh] and same position,
     ///   returns `true`.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -1838,7 +1838,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds adjoins only if both are Included.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -1877,7 +1877,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds adjoins only if both are Included.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -1914,7 +1914,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds adjoins only if both are Included.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -1951,7 +1951,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds touches only if Included / Excluded pair.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -1990,7 +1990,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds touches only if Included / Excluded pair.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -2027,7 +2027,7 @@ where
     /// - If either of two ranges is [broken empty][eh], returns `false`.
     /// - Two bounds touches only if Included / Excluded pair.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Groups
     ///
@@ -2156,7 +2156,7 @@ where
     /// let r2 = RichRangeBounds::interval(&target, &ru::new(20..30));
     /// let r3 = RichRangeBounds::interval(&target, &ru::new(20..40));
     /// let r4 = RichRangeBounds::interval(&target, &ru::new(70..90));
-    /// assert_eq!(r1, Some(ru::new(20..30)))
+    /// assert_eq!(r1, Some(ru::new(20..30)));
     /// assert_eq!(r2, None);
     /// assert_eq!(r3, None);
     /// assert_eq!(r4, Some(ru::new(60..70)));
@@ -2210,7 +2210,7 @@ where
     ///   returns the cursor empty. Here, if one is forward cursor empty
     ///   and one is backward cursor empty, The former has priority.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -2273,7 +2273,7 @@ where
     ///   Here, one range is [forward cursor empty][eh] and the other is
     ///   [backward cursor empty][eh], the former has priority.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///
@@ -2332,7 +2332,7 @@ where
 
     /// Returns the difference of two ranges with advanced parameters.
     ///
-    /// [eh]: doc_share::Self#empty-handling
+    /// [eh]: RichRangeBounds#empty-handling
     ///
     /// # Examples
     ///

@@ -14,8 +14,9 @@
 #![warn(clippy::missing_docs_in_private_items)]
 
 // Imports documents.
-rustdoc_copy::doc_file!(doc, "README.md#");
+rustdoc_copy::doc_file!(doc, "README.md#", "https://docs.rs/rich_range/{ver}/");
 
+// Public items.
 pub mod conv;
 pub mod norm;
 pub mod parts;
@@ -27,10 +28,12 @@ pub use inst::*;
 pub use ranges::*;
 pub use values::*;
 
+// Internal items.
 mod calc;
 mod inst;
 mod msg;
 mod ranges;
 
+// Names for document links.
 #[cfg(doc)]
 use core::ops::*;
